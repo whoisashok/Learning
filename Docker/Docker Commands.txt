@@ -1,0 +1,67 @@
+Docker Commands:
+================
+docker ps
+docker ps --all
+docker run hello-world:tag
+docker logs 234
+docker run = docker container create + docker container start + docker container attach.
+
+docker search 
+Create a Docker container from Dockerfiles
+------------------------------------------
+docker build --tag my_first_image ./path --no-cache
+docker run my_first_image
+
+Create a Docker container with BuildKit
+---------------------------------------
+docker buildx build --tag my_first_image --load ./path
+docker --rm run my_first_image
+
+Interact with your container
+----------------------------
+docker build --file ./server.Dockerfile --tag my_first_server .
+docker kill 4dc
+docker exec 1234 date
+docker exec --interactive --tty 1234 bash
+
+docker stop 1234
+docker stop -t 0 1234 #forceful stop
+docker rm 1234
+docker ps -aq #list all container ids
+docker ps -aq | xargs docker rm
+
+docker images
+docker rmi my_first_server
+docker rmi -f my_first_server
+
+Port binding
+------------
+docker run my_first_image -d --name my_first_image -p 5001:5000 my_first_image
+
+Saving data from containers - docker volume
+-------------------------------------------
+docker run my_first_image --rm --entrypoint sh ubuntu -c "echo 'hello there!' > /temp/file && cat /temp/file "
+docker run my_first_image --rm --entrypoint sh -v /temp/container:/temp/container ubuntu -c "echo 'hello there!' > /temp/file && cat /temp/file "
+
+docker tag my_first_server whoisashok/my_first_server:0.0.1
+docker push whoisashok/my_first_server:0.0.1
+
+Debugging 
+---------
+docker system prune
+docker stats
+docker top alpine
+docker inspect alpine | less
+docker context ls
+docker context use default
+
+env variable context and endpoint overriden
+------------
+DOCKER_CONTEXT
+DOCKER_HOST
+
+unset DOCKER_CONTEXT
+
+
+Docker Compose
+==============
